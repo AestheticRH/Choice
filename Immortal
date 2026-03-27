@@ -1,0 +1,20 @@
+local pg = game:GetService("Players").LocalPlayer:WaitForChild("PlayerGui")
+
+-- destroy anything that smells like a loading gui
+local function killLoaders()
+    for _,v in pairs(pg:GetChildren()) do
+        if v:IsA("ScreenGui") and (
+           v.Name:lower():find("load") or
+           v.Name:lower():find("transition") or
+           v.Name:lower():find("mainmenu")
+        ) then
+            v:Destroy()
+        end
+    end
+end
+
+-- first sweep
+killLoaders()
+
+-- keep sweeping for a few seconds in case it spawns late
+for i = 1,30 do task.wait(0.1); killLoaders() end
